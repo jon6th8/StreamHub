@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
+<meta name="color-scheme" content="dark">
+<title>StreamHub</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<nav id="bar" aria-label="Streaming services"></nav>
+<main id="home">
+  <header class="hrow">
+    <div><h1 id="greet">Welcome back</h1>
+    <p id="sub">Pick a service to start watching</p></div>
+    <button id="customizeBtn" class="btn">Customize apps</button>
+  </header>
+  <div id="warn" role="alert" hidden><span id="warnText"></span><button id="warnX" class="x" aria-label="Dismiss">✕</button></div>
+  <section id="grid" aria-label="Your services"></section>
+  <footer id="hints">
+    <span><kbd>Ctrl</kbd>+<kbd>1</kbd>–<kbd>9</kbd> switch</span>
+    <span><kbd>Ctrl</kbd>+<kbd>0</kbd> home</span>
+    <span><kbd>Ctrl</kbd>+<kbd>B</kbd> hide sidebar</span>
+    <span><kbd>Alt</kbd>+<kbd>←</kbd>/<kbd>→</kbd> back / forward</span>
+    <span><kbd>F11</kbd> fullscreen</span>
+    <span>Customize apps to show only the ones you use · right-click a service for more</span>
+  </footer>
+</main>
+<div id="menu" role="menu" hidden></div>
+<div id="dlg" hidden><div class="card" id="card" role="dialog" aria-modal="true"></div></div>
+<script src="renderer.js"></script>
+</body></html>

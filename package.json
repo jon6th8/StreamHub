@@ -1,0 +1,74 @@
+{
+  "name": "streamhub",
+  "version": "1.6.2",
+  "description": "All your streaming services in one app: Disney+, Peacock, Paramount+, Prime Video, Netflix, Crunchyroll",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder",
+    "dist:win": "electron-builder --win --x64",
+    "dist:portable": "electron-builder --win portable --x64"
+  },
+  "devDependencies": {
+    "electron": "github:castlabs/electron-releases#v39.8.10+wvcus",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.streamhub.app",
+    "productName": "StreamHub",
+    "electronVersion": "39.8.10+wvcus",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "icon": "build/icon.png",
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico"
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "AudioVideo",
+      "icon": "build/icon.png"
+    },
+    "portable": {
+      "artifactName": "StreamHub-${version}-portable.exe"
+    },
+    "afterPack": "build/afterPack.js"
+  },
+  "author": "StreamHub",
+  "dependencies": {
+    "@ghostery/adblocker-electron": "^2.20.3",
+    "@ghostery/adblocker-electron-preload": "^2.20.3"
+  },
+  "license": "MIT"
+}

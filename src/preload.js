@@ -1,0 +1,30 @@
+const { contextBridge, ipcRenderer } = require('electron');
+contextBridge.exposeInMainWorld('hub', {
+  getState: () => ipcRenderer.invoke('state'),
+  select: (id) => ipcRenderer.send('select', id),      // id or null (= home)
+  nav: (act) => ipcRenderer.send('nav', act),
+  addCatalog: (id) => ipcRenderer.invoke('add', { id }),
+  addCustom: (name, url) => ipcRenderer.invoke('add', { name, url }),
+  remove: (id) => ipcRenderer.invoke('remove', id),
+  signOut: (id) => ipcRenderer.invoke('signout', id),
+  reorder: (ids) => ipcRenderer.invoke('reorder', ids),
+  toggleSidebar: () => ipcRenderer.send('sidebar-toggle'),
+  openExternal: (id) => ipcRenderer.send('external', id),
+  setEnabled: (id, on) => ipcRenderer.invoke('set-enabled', id, !!on),
+  customize: (id, p) => ipcRenderer.invoke('customize', id, p),
+  customizeReset: (id) => ipcRenderer.invoke('customize-reset', id),
+  pickIcon: () => ipcRenderer.invoke('pick-icon'),
+  adblockToggle: (on) => ipcRenderer.invoke('adblock-set', on),
+  adblockApp: (id, off) => ipcRenderer.invoke('adblock-app', id, off),
+  onBlocked: (cb) => ipcRenderer.on('blocked', (_e, n) => cb(n)),
+  refresh: (id, hard) => ipcRenderer.invoke('refresh', id, !!hard),
+  modal: (open) => ipcRenderer.send('modal', !!open),
+  vaultList: () => ipcRenderer.invoke('vault-list'),
+  vaultDelete: (id) => ipcRenderer.invoke('vault-delete', id),
+  vaultClear: () => ipcRenderer.invoke('vault-clear'),
+  vaultEnabled: (on) => ipcRenderer.invoke('vault-enabled', on),
+  onActive: (cb) => ipcRenderer.on('active', (_e, id) => cb(id)),
+  onChanged: (cb) => ipcRenderer.on('changed', () => cb()),
+  onLoading: (cb) => ipcRenderer.on('loading', (_e, id, on) => cb(id, on)),
+  onSidebar: (cb) => ipcRenderer.on('sidebar', (_e, hidden) => cb(hidden))
+});
