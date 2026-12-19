@@ -1,6 +1,6 @@
 {
   "name": "streamhub",
-  "version": "1.6.2",
+  "version": "1.6.3",
   "description": "All your streaming services in one app: Disney+, Peacock, Paramount+, Prime Video, Netflix, Crunchyroll",
   "main": "src/main.js",
   "scripts": {
@@ -11,7 +11,8 @@
   },
   "devDependencies": {
     "electron": "github:castlabs/electron-releases#v39.8.10+wvcus",
-    "electron-builder": "^25.1.8"
+    "electron-builder": "^25.1.8",
+    "resedit": "^3.1.1"
   },
   "build": {
     "appId": "com.streamhub.app",

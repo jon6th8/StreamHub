@@ -1,6 +1,6 @@
 Unicode true
 !define APP "StreamHub"
-!define VER "1.6.2"
+!define VER "1.6.3"
 !define KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\com.streamhub.app"
 Name "${APP}"
 OutFile "StreamHub-Setup-${VER}.exe"
