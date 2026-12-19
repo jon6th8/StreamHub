@@ -8,12 +8,25 @@ jobs:
     runs-on: windows-latest
     permissions:
       contents: write
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm install
-      - run: npx electron-builder --win nsis portable --x64 --publish never
+      # Builds release/win-unpacked and the portable exe
+      - run: npx electron-builder --win portable --x64 --publish never
+      - name: Build installer (NSIS)
+        shell: pwsh
+        run: |
+          choco install nsis -y --no-progress
+          $ver = (Get-Content package.json | ConvertFrom-Json).version
+          Copy-Item build/icon.ico release/icon.ico
+          (Get-Content build/installer.nsi) -replace '!define VER ".*"', "!define VER `"$ver`"" | Set-Content release/installer.nsi -Encoding utf8
+          Push-Location release
+          & "C:\Program Files (x86)\NSIS\makensis.exe" installer.nsi
+          Pop-Location
       - uses: actions/upload-artifact@v4
         with:
           name: StreamHub-windows
