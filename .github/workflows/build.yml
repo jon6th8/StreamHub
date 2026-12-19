@@ -15,8 +15,8 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm install
-      # Builds release/win-unpacked and the portable exe
-      - run: npx electron-builder --win portable --x64 --publish never
+      # Builds release/win-unpacked only (the installer is compiled below)
+      - run: npx electron-builder --dir --win --x64 --publish never
       - name: Build installer (NSIS)
         shell: pwsh
         run: |
