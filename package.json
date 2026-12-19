@@ -64,7 +64,12 @@
     "portable": {
       "artifactName": "StreamHub-${version}-portable.exe"
     },
-    "afterPack": "build/afterPack.js"
+    "afterPack": "build/afterPack.js",
+    "electronDownload": {
+      "mirror": "https://github.com/castlabs/electron-releases/releases/download/",
+      "customDir": "v39.8.10+wvcus",
+      "isVerifyChecksum": false
+    }
   },
   "author": "StreamHub",
   "dependencies": {
